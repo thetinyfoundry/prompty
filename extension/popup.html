@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Prompty</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <span class="mark" id="brandIcon" title="Prompty" aria-label="Prompty" role="img"></span>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnManageSites" type="button" title="Siti" aria-label="Siti" aria-pressed="false"></button>
+      <button class="primary" id="btnAddPrompt" type="button">Nuovo prompt</button>
+    </div>
+  </header>
+
+  <main id="vaultView">
+    <div class="search-box">
+      <span id="searchIcon" aria-hidden="true"></span>
+      <input type="search" id="searchInput" aria-label="Cerca prompt" placeholder="Cerca nei prompt">
+    </div>
+    <div class="section-bar">
+      <nav class="sections" id="categoriesBar" aria-label="Sezioni"></nav>
+      <button class="icon-btn" id="btnAddSection" type="button" title="Nuova sezione" aria-label="Nuova sezione"></button>
+    </div>
+    <div class="prompt-list" id="promptList"></div>
+  </main>
+
+  <section id="sitesView" aria-labelledby="sitesTitle" hidden>
+    <h1 id="sitesTitle">Siti</h1>
+    <div id="sitesList"></div>
+  </section>
+  <footer class="current-site" id="currentSite" aria-label="Inserimento nei campi del sito" hidden>
+    <span id="currentDomainLabel"></span>
+    <button class="secondary" id="btnToggleSite" type="button" disabled>Attiva nei campi</button>
+  </footer>
+  <p class="status" id="status" role="status"></p>
+
+  <dialog id="addModal" class="editor" aria-labelledby="editorTitle">
+    <form id="promptForm">
+      <h1 id="editorTitle">Nuovo prompt</h1>
+      <label for="newTitle">Titolo</label>
+      <input type="text" id="newTitle" autofocus required>
+      <label for="newCategory">Sezione</label>
+      <select id="newCategory"></select>
+      <label for="newText">Testo</label>
+      <textarea id="newText" required></textarea>
+      <details id="keywordsDetails">
+        <summary>Parole chiave per i suggerimenti</summary>
+        <input type="text" id="newTriggers" aria-label="Parole chiave" placeholder="Separate da virgole">
+      </details>
+      <p class="status" id="editorStatus" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="secondary" id="btnCancelAdd" type="button">Annulla</button>
+        <button class="primary" id="btnSavePrompt" type="submit">Salva prompt</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="sectionDialog" class="section-dialog" aria-labelledby="sectionTitle">
+    <form id="sectionForm">
+      <h1 id="sectionTitle">Nuova sezione</h1>
+      <label for="sectionName">Nome</label>
+      <input type="text" id="sectionName" maxlength="40" required autofocus>
+      <p class="status" id="sectionStatus" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="secondary" id="btnCancelSection" type="button">Annulla</button>
+        <button class="primary" id="btnSaveSection" type="submit">Crea sezione</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="icons.js"></script>
+  <script src="default_prompts.js"></script>
+  <script src="categories.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
